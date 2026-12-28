@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Recommendation | Smart Farming Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="nav-logo"><span>🌾</span><span>Smart Farming Assistant</span></a>
+        <nav aria-label="Main Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="crop.html" class="active">Crop</a></li>
+            <li><a href="yield.html">Yield</a></li>
+            <li><a href="weed.html">Weed</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button type="button" class="icon-btn mode-btn" id="view-mode-toggle" aria-label="Switch viewport mode">📱 Phone Mode</button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+          <button type="button" class="icon-btn hamburger-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>🌱 Crop Recommendation</h1>
+        <p>Temperature, humidity, and rainfall auto-sync from your selected weather station—add soil nutrients or pick a preset to recommend crops.</p>
+      </div>
+
+      <div class="tool-layout">
+        <section class="card" aria-labelledby="crop-form-heading">
+          <h2 id="crop-form-heading" style="margin-bottom: 0.85rem; font-size: 1.2rem;">Soil &amp; Climate Parameters</h2>
+
+          <div class="sync-banner" id="weather-sync-banner" aria-live="polite">
+            <span id="weather-sync-text">📡 Auto-filled from Live Field Weather</span>
+            <button type="button" class="sync-btn" id="resync-weather-btn">Re-sync Weather</button>
+          </div>
+
+          <div class="preset-bar" role="group" aria-label="Quick-select soil and weather presets">
+            <span class="preset-label">Quick-Select Presets:</span>
+            <div class="preset-chips" id="preset-chips">
+              <button type="button" class="preset-chip" data-preset="paddy">🌧️ Monsoon Paddy</button>
+              <button type="button" class="preset-chip" data-preset="wheat">❄️ Cool Winter Wheat</button>
+              <button type="button" class="preset-chip" data-preset="cotton">☀️ High-NPK Cotton</button>
+              <button type="button" class="preset-chip" data-preset="maize">🌤️ Moderate Maize</button>
+            </div>
+          </div>
+
+          <form id="crop-form" novalidate>
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="N">Nitrogen (N) <span class="unit-tag">kg/ha (0–140)</span></label>
+                <input type="number" id="N" name="N" min="0" max="140" step="1" placeholder="e.g., 85" required />
+                <span class="error-msg" id="error-N" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="P">Phosphorus (P) <span class="unit-tag">kg/ha (5–145)</span></label>
+                <input type="number" id="P" name="P" min="5" max="145" step="1" placeholder="e.g., 45" required />
+                <span class="error-msg" id="error-P" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="K">Potassium (K) <span class="unit-tag">kg/ha (5–205)</span></label>
+                <input type="number" id="K" name="K" min="5" max="205" step="1" placeholder="e.g., 40" required />
+                <span class="error-msg" id="error-K" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="ph">Soil pH <span class="unit-tag">pH (3.5–9.5)</span></label>
+                <input type="number" id="ph" name="ph" min="3.5" max="9.5" step="0.1" placeholder="e.g., 6.5" required />
+                <span class="error-msg" id="error-ph" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="temperature">Temperature <span class="unit-tag">°C (8–45)</span></label>
+                <input type="number" id="temperature" name="temperature" min="8" max="45" step="0.1" placeholder="e.g., 26.5" required />
+                <span class="error-msg" id="error-temperature" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="humidity">Humidity <span class="unit-tag">% (14–100)</span></label>
+                <input type="number" id="humidity" name="humidity" min="14" max="100" step="0.5" placeholder="e.g., 80" required />
+                <span class="error-msg" id="error-humidity" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label for="rainfall">Rainfall <span class="unit-tag">mm (20–300)</span></label>
+                <input type="number" id="rainfall" name="rainfall" min="20" max="300" step="0.5" placeholder="e.g., 210" required />
+                <span class="error-msg" id="error-rainfall" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">Analyze Soil &amp; Recommend</button>
+              <button type="button" class="btn btn-outline" id="reset-crop-form">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <aside aria-live="polite">
+          <div class="result-placeholder" id="crop-placeholder">
+            <p style="font-size: 2rem; margin-bottom: 0.5rem;">🌾</p>
+            <strong>No recommendation yet</strong>
+            <p style="font-size: 0.92rem; margin-top: 0.25rem;">Enter N, P, K and pH (weather fields are pre-filled) or select a preset to see the top 3 matching crops.</p>
+          </div>
+
+          <div class="card spinner-box" id="crop-spinner">
+            <div class="spinner" role="status" aria-label="Analyzing soil data"></div>
+            <p>Evaluating NPK balance and climate compatibility...</p>
+          </div>
+
+          <div class="card result-card" id="crop-result">
+            <div class="result-header">
+              <h2 style="font-size: 1.2rem;">Recommended Crops</h2>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-label">Best Match</div>
+              <div class="highlight-value" id="best-crop-name">—</div>
+              <p id="best-crop-note" style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;"></p>
+            </div>
+
+            <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">Top 3 Crop Probabilities</h3>
+            <div class="bar-list" id="crop-bars"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Smart Farming Assistant</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tools-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/crop.js"></script>
+</body>
+</html>

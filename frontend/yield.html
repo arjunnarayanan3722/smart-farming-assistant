@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yield Prediction | Smart Farming Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="nav-logo"><span>🌾</span><span>Smart Farming Assistant</span></a>
+        <nav aria-label="Main Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="crop.html">Crop</a></li>
+            <li><a href="yield.html" class="active">Yield</a></li>
+            <li><a href="weed.html">Weed</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button type="button" class="icon-btn mode-btn" id="view-mode-toggle" aria-label="Switch viewport mode">📱 Phone Mode</button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+          <button type="button" class="icon-btn hamburger-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>📊 Yield Prediction</h1>
+        <p>Select your location, cropping season, crop variety, and cultivated area to estimate harvest production.</p>
+      </div>
+
+      <div class="tool-layout">
+        <section class="card" aria-labelledby="yield-form-heading">
+          <h2 id="yield-form-heading" style="margin-bottom: 1rem; font-size: 1.2rem;">Regional &amp; Farm Details</h2>
+
+          <form id="yield-form" novalidate>
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="state">State</label>
+                <select id="state" name="state" required>
+                  <option value="">-- Select State --</option>
+                </select>
+                <span class="error-msg" id="error-state" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="district">District</label>
+                <select id="district" name="district" disabled required>
+                  <option value="">-- Select State First --</option>
+                </select>
+                <span class="error-msg" id="error-district" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="season">Season</label>
+                <select id="season" name="season" required>
+                  <option value="">-- Select Season --</option>
+                  <option value="Kharif">Kharif (Monsoon)</option>
+                  <option value="Rabi">Rabi (Winter)</option>
+                  <option value="Zaid">Zaid (Summer)</option>
+                  <option value="Whole Year">Whole Year</option>
+                </select>
+                <span class="error-msg" id="error-season" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="crop">Crop</label>
+                <select id="crop" name="crop" required>
+                  <option value="">-- Select Crop --</option>
+                  <option value="Rice">Rice</option>
+                  <option value="Wheat">Wheat</option>
+                  <option value="Maize">Maize</option>
+                  <option value="Coconut">Coconut</option>
+                  <option value="Sugarcane">Sugarcane</option>
+                  <option value="Cotton">Cotton</option>
+                </select>
+                <span class="error-msg" id="error-crop" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="year">Crop Year <span class="unit-tag">2000–2030</span></label>
+                <input type="number" id="year" name="year" min="2000" max="2030" value="2026" required />
+                <span class="error-msg" id="error-year" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="area">Cultivated Area <span class="unit-tag">hectares</span></label>
+                <input type="number" id="area" name="area" min="0.1" max="10000" step="0.1" placeholder="e.g., 2.5" required />
+                <span class="error-msg" id="error-area" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div style="margin-top: 0.75rem;">
+              <button type="submit" class="btn btn-primary">Estimate Harvest Yield</button>
+            </div>
+          </form>
+        </section>
+
+        <aside aria-live="polite">
+          <div class="result-placeholder" id="yield-placeholder">
+            <p style="font-size: 2rem; margin-bottom: 0.5rem;">🚜</p>
+            <strong>Awaiting farm parameters</strong>
+            <p style="font-size: 0.92rem; margin-top: 0.25rem;">Fill out the form to calculate expected yield per hectare and total tonnage.</p>
+          </div>
+
+          <div class="card spinner-box" id="yield-spinner">
+            <div class="spinner" role="status" aria-label="Calculating yield"></div>
+            <p>Running regional yield regression model...</p>
+          </div>
+
+          <div class="card result-card" id="yield-result">
+            <div class="result-header">
+              <h2 style="font-size: 1.2rem;">Harvest Forecast</h2>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-label">Predicted Yield Rate</div>
+              <div class="highlight-value" id="predicted-yield-rate">—</div>
+            </div>
+
+            <div class="highlight-box" style="border-left-color: var(--brand-soil);">
+              <div class="highlight-label">Estimated Total Production</div>
+              <div class="highlight-value" id="total-production">—</div>
+            </div>
+
+            <p id="yield-summary-text" style="font-size: 0.92rem; color: var(--text-secondary);"></p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Smart Farming Assistant</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tools-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/yield.js"></script>
+</body>
+</html>

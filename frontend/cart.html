@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart &amp; Checkout | Smart Farming Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="nav-logo"><span>🌾</span><span>Smart Farming Assistant</span></a>
+        <nav aria-label="Main Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="crop.html">Crop</a></li>
+            <li><a href="yield.html">Yield</a></li>
+            <li><a href="weed.html">Weed</a></li>
+            <li><a href="my-orders.html">My Orders</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button type="button" class="icon-btn mode-btn" id="view-mode-toggle" aria-label="Switch viewport mode">📱 Phone Mode</button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+          <button type="button" class="icon-btn hamburger-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>🛒 Cart &amp; Checkout</h1>
+        <p>Free delivery on orders above ₹2,000.</p>
+      </div>
+      <div class="notice-banner">Demo store: payments and deliveries are simulated.</div>
+
+      <div class="tool-layout">
+        <section class="card">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;">Cart Items</h2>
+          <div id="cart-items" aria-live="polite"></div>
+          <div class="summary-box" id="cart-summary"></div>
+        </section>
+
+        <section class="card">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;">Delivery &amp; Payment</h2>
+          <form id="checkout-form" novalidate>
+            <div class="form-grid form-grid-2">
+              <div class="form-group"><label for="name">Full name</label><input type="text" id="name" name="name" required /><span class="error-msg" id="err-name"></span></div>
+              <div class="form-group"><label for="phone">Phone (10 digits)</label><input type="tel" id="phone" name="phone" maxlength="10" required /><span class="error-msg" id="err-phone"></span></div>
+              <div class="form-group" style="grid-column:1/-1;"><label for="address">Address</label><input type="text" id="address" name="address" required /><span class="error-msg" id="err-address"></span></div>
+              <div class="form-group"><label for="village">Village or town</label><input type="text" id="village" name="village" required /><span class="error-msg" id="err-village"></span></div>
+              <div class="form-group"><label for="district">District</label><input type="text" id="district" name="district" required /><span class="error-msg" id="err-district"></span></div>
+              <div class="form-group"><label for="state">State</label><input type="text" id="state" name="state" required /><span class="error-msg" id="err-state"></span></div>
+              <div class="form-group"><label for="pincode">Pincode (6 digits)</label><input type="text" id="pincode" name="pincode" maxlength="6" required /><span class="error-msg" id="err-pincode"></span></div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label for="paymentMethod">Payment method</label>
+                <select id="paymentMethod" name="paymentMethod">
+                  <option value="COD">Cash on Delivery</option>
+                  <option value="UPI">UPI</option>
+                  <option value="Card">Card</option>
+                </select>
+              </div>
+            </div>
+            <div class="notice-banner" id="payment-sim-note" style="display:none;margin-top:0.5rem;">Payment is simulated in this demo. No card or UPI details are collected or stored.</div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">Place order</button>
+          </form>
+          <div class="spinner-box" id="checkout-spinner"><div class="spinner"></div><p>Placing order...</p></div>
+          <div class="card result-card" id="order-success" style="margin-top:1rem;"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer"><div class="container"><p>&copy; 2026 Smart Farming Assistant</p></div></footer>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tools-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

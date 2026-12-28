@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Smart Farming Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="login.html" class="nav-logo"><span>🌾</span><span>Smart Farming Assistant</span></a>
+        <div class="nav-controls">
+          <button type="button" class="icon-btn mode-btn" id="view-mode-toggle" aria-label="Switch viewport mode">📱 Phone Mode</button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="max-width:520px;padding-top:2.5rem;padding-bottom:3rem;">
+      <section class="card">
+        <div class="result-header">
+          <h1 style="font-size:1.5rem;color:var(--brand-deep);">Farmer Registration</h1>
+        </div>
+        <form id="reg-form" novalidate>
+          <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" required /></div>
+          <div class="form-group"><label for="email">Email</label><input type="email" id="email" required /></div>
+          <div class="form-group"><label for="phone">Phone (10 digits)</label><input type="tel" id="phone" required /></div>
+          <div class="form-group"><label for="village">Village</label><input type="text" id="village" required /></div>
+          <div class="form-group"><label for="password">Password (min 6 characters)</label><input type="password" id="password" required /></div>
+          <div class="form-group"><label for="confirm">Confirm Password</label><input type="password" id="confirm" required /></div>
+          <span class="error-msg" id="msg" aria-live="polite"></span>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">Register</button>
+        </form>
+        <p style="margin-top:1rem;">Already registered? <a href="login.html">Sign in</a></p>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="container"><p>&copy; 2026 Smart Farming Assistant</p></div></footer>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tools-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("reg-form").onsubmit = (e) => {
+      e.preventDefault();
+      if ($("password").value !== $("confirm").value) { $("msg").textContent = "Passwords do not match."; return; }
+      const data = Object.fromEntries(["name","email","phone","village","password"].map((k) => [k, $(k).value]));
+      const res = window.SFA_API("register", "POST", data);
+      if (!res.ok) { $("msg").textContent = res.message; return; }
+      window.location.href = "login.html#registered";
+    };
+  </script>
+</body>
+</html>

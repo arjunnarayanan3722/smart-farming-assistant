@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Smart Farming Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="nav-logo"><span>🌾</span><span>Smart Farming Assistant</span></a>
+        <nav aria-label="Main Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="crop.html">Crop</a></li>
+            <li><a href="yield.html">Yield</a></li>
+            <li><a href="weed.html">Weed</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button type="button" class="icon-btn mode-btn" id="view-mode-toggle" aria-label="Switch viewport mode">📱 Phone Mode</button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+          <button type="button" class="icon-btn hamburger-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>About Smart Farming Assistant</h1>
+        <p>An accessible, mobile-first agricultural decision support interface and Tools Store built for growers.</p>
+      </div>
+
+      <section class="section" style="padding-top: 0.5rem;">
+        <div class="card">
+          <h2 style="font-size: 1.3rem; color: var(--brand-deep); margin-bottom: 0.65rem;">Project Overview</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">
+            <strong>Smart Farming Assistant</strong> unifies Crop Recommendation, Yield Prediction, Weed Detection, and a side Tool Store (for buying implements and renting machinery) into a lightweight, responsive web application that works smoothly on mobile phones in the field.
+          </p>
+          <p style="color: var(--text-secondary);">
+            This front-end prototype demonstrates the complete user journey with role-based access, client-side validation, live weather auto-sync, and simulated responses ready to connect to Flask/REST API endpoints.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0;">
+        <h2 class="section-title" style="text-align: left; font-size: 1.4rem;">Core Modules &amp; Tool Store</h2>
+        <div class="grid-3" style="margin-top: 1rem;">
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">🌱</div>
+            <h3 style="margin-bottom: 0.4rem;">1. Crop Recommendation</h3>
+            <p style="color: var(--text-secondary); font-size: 0.94rem;">
+              Evaluates seven soil and weather inputs (N, P, K, pH, temperature, humidity, rainfall) with live weather auto-fill to rank the top three crops.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3 style="margin-bottom: 0.4rem;">2. Yield Prediction</h3>
+            <p style="color: var(--text-secondary); font-size: 0.94rem;">
+              Combines state, district, cropping season, crop type, and farm acreage to forecast productivity in tonnes/hectare and total expected harvest weight.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">🔍</div>
+            <h3 style="margin-bottom: 0.4rem;">3. Weed Detection &amp; Tool Store</h3>
+            <p style="color: var(--text-secondary); font-size: 0.94rem;">
+              Classifies field leaf images for early weed control and provides a role-aware Tool Store for purchasing hand tools or booking equipment.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0;">
+        <div class="card">
+          <h2 style="font-size: 1.3rem; color: var(--brand-deep); margin-bottom: 0.4rem;">Technology Stack</h2>
+          <p style="color: var(--text-secondary); font-size: 0.94rem;">Built with zero external front-end dependencies for fast loading on low-bandwidth rural networks:</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Semantic HTML5</span>
+            <span class="tech-tag">Modern CSS3 (Grid, Flexbox, Variables)</span>
+            <span class="tech-tag">Vanilla JavaScript (ES6+)</span>
+            <span class="tech-tag">FileReader API (Client Image Preview)</span>
+            <span class="tech-tag">LocalStorage (Auth, Store &amp; Weather Sync)</span>
+            <span class="tech-tag">Flask REST API Ready</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Smart Farming Assistant</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tools-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

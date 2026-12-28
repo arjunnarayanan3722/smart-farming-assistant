@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders | Smart Farming Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="nav-logo"><span>🌾</span><span>Smart Farming Assistant</span></a>
+        <nav aria-label="Main Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="crop.html">Crop</a></li>
+            <li><a href="yield.html">Yield</a></li>
+            <li><a href="weed.html">Weed</a></li>
+            <li><a href="my-orders.html" class="active">My Orders</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button type="button" class="icon-btn mode-btn" id="view-mode-toggle" aria-label="Switch viewport mode">📱 Phone Mode</button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+          <button type="button" class="icon-btn hamburger-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header"><h1>📦 My Orders &amp; Bookings</h1></div>
+      <div class="notice-banner no-print">Demo store: payments and deliveries are simulated.</div>
+
+      <div class="tabs-bar no-print" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="purchases">Purchases</button>
+        <button type="button" class="tab-btn" data-tab="bookings">Bookings</button>
+      </div>
+
+      <div id="orders-root" aria-live="polite"></div>
+
+      <div class="modal-backdrop no-print" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="card modal-card">
+          <h2 id="confirm-title" style="font-size:1.2rem;margin-bottom:0.5rem;">Confirm Cancellation</h2>
+          <p id="confirm-msg" style="color:var(--text-secondary);margin-bottom:1rem;"></p>
+          <div style="display:flex;gap:0.6rem;">
+            <button type="button" class="btn btn-danger" id="confirm-yes">Yes, cancel</button>
+            <button type="button" class="btn btn-outline" id="confirm-no">Keep</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer no-print"><div class="container"><p>&copy; 2026 Smart Farming Assistant</p></div></footer>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tools-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/my-orders.js"></script>
+</body>
+</html>

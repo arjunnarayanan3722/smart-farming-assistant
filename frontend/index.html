@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Farming Assistant | Precision Agriculture Tools</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Smart Farming Assistant Home">
+          <span>🌾</span>
+          <span>Smart Farming Assistant</span>
+        </a>
+
+        <nav aria-label="Main Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="crop.html">Crop</a></li>
+            <li><a href="yield.html">Yield</a></li>
+            <li><a href="weed.html">Weed</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-controls">
+          <button type="button" class="icon-btn mode-btn" id="view-mode-toggle" aria-label="Switch viewport mode">📱 Phone Mode</button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+          <button type="button" class="icon-btn hamburger-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <span class="hero-badge">Data-Driven Agriculture Support</span>
+          <h1>Smarter Soil, Healthier Crops, Better Harvests</h1>
+          <p>
+            Plan what to plant, estimate seasonal harvest output, identify field weeds early, and buy or rent farming tools from the side Tool Store.
+          </p>
+          <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+            <a href="#modules" class="btn btn-primary">Get started →</a>
+            <a href="tools.html" class="btn btn-outline">Tool Store</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0.5rem;" aria-labelledby="weather-heading">
+        <div class="container">
+          <div class="card weather-card">
+            <div class="weather-top">
+              <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                <h2 id="weather-heading" style="font-size: 1.15rem; color: var(--brand-deep);">Live Field Weather</h2>
+              </div>
+
+              <div class="weather-controls">
+                <label for="weather-station" style="position:absolute;left:-9999px;">Select Weather Station</label>
+                <select id="weather-station" aria-label="Select Weather Station">
+                  <option value="keralam">Keralam (Regional)</option>
+                  <option value="palakkad">Palakkad, Kerala</option>
+                  <option value="mandya">Mandya, Karnataka</option>
+                  <option value="thanjavur">Thanjavur, Tamil Nadu</option>
+                </select>
+                <button type="button" class="icon-btn" id="refresh-weather-btn" title="Refresh weather reading" aria-label="Refresh weather reading">🔄</button>
+              </div>
+            </div>
+
+            <div id="weather-body" aria-live="polite">
+              <div class="weather-main">
+                <div class="weather-primary">
+                  <div class="weather-icon-lg" id="weather-icon" aria-hidden="true">⛅</div>
+                  <div>
+                    <div class="weather-temp" id="weather-temp">31°C</div>
+                    <div class="weather-desc" id="weather-condition">Mostly Cloudy &bull; Feels like 33°C</div>
+                  </div>
+                </div>
+
+                <div class="weather-metrics">
+                  <div class="weather-metric">
+                    <span>Humidity</span>
+                    <strong id="weather-humidity">50%</strong>
+                  </div>
+                  <div class="weather-metric">
+                    <span>Wind</span>
+                    <strong id="weather-wind">2 mph NW</strong>
+                  </div>
+                  <div class="weather-metric">
+                    <span>Rain Chance</span>
+                    <strong id="weather-rain">9%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="weather-advisory">
+                <span id="weather-tip"><strong>Field Advisory:</strong> Dry, warm daytime conditions—suitable for foliar spraying and fertilizer application.</span>
+                <span class="weather-timestamp" id="weather-updated">Updated just now</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="modules">
+        <div class="container">
+          <h2 class="section-title">Core Farming Modules</h2>
+          <p class="section-subtitle">Choose a tool below to test interactive crop, yield, and weed diagnostics.</p>
+
+          <div class="grid-3">
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">🌱</div>
+              <h3>Crop Recommendation</h3>
+              <p>Match your soil nutrients (NPK), pH, and local weather to the most suitable crops.</p>
+              <a href="crop.html" class="btn btn-outline">Recommend Crop</a>
+            </article>
+
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">📊</div>
+              <h3>Yield Prediction</h3>
+              <p>Forecast expected yield per hectare and total harvest tonnage by region and season.</p>
+              <a href="yield.html" class="btn btn-outline">Predict Yield</a>
+            </article>
+
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">🔍</div>
+              <h3>Weed Detection</h3>
+              <p>Upload a field photo to spot invasive weed species before they compete with crops.</p>
+              <a href="weed.html" class="btn btn-outline">Detect Weeds</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">Four straightforward steps from soil testing to crop protection.</p>
+
+          <div class="grid-4">
+            <div class="card step-card">
+              <div class="step-number">1</div>
+              <h3>Enter soil data</h3>
+              <p>Input Nitrogen, Phosphorus, Potassium, pH, temperature, humidity, and rainfall values.</p>
+            </div>
+
+            <div class="card step-card">
+              <div class="step-number">2</div>
+              <h3>Get a crop</h3>
+              <p>Review the top recommended crops ranked by suitability score for your field profile.</p>
+            </div>
+
+            <div class="card step-card">
+              <div class="step-number">3</div>
+              <h3>Predict yield</h3>
+              <p>Select your state, district, season, and farm area to estimate harvest production.</p>
+            </div>
+
+            <div class="card step-card">
+              <div class="step-number">4</div>
+              <h3>Check weeds</h3>
+              <p>Snap or upload a leaf photo to detect weeds early and take targeted field action.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Smart Farming Assistant</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Text-only side Tool Store trigger + quick drawer -->
+  <button type="button" class="side-store-toggle" id="side-store-toggle" aria-expanded="false" aria-controls="side-store-drawer">Tool Store</button>
+  <div class="drawer-backdrop" id="side-store-backdrop">
+    <aside class="side-store-drawer" id="side-store-drawer" aria-label="Tool Store">
+      <div class="result-header">
+        <h2 style="font-size:1.2rem;color:var(--brand-deep);">Tool Store</h2>
+        <button type="button" class="icon-btn" id="close-side-store" aria-label="Close Tool Store">✕</button>
+      </div>
+      <div class="notice-banner" style="margin-bottom:0;">Demo store: payments and deliveries are simulated.</div>
+      <div id="side-store-list" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;padding-top:0.75rem;border-top:1px solid var(--border-color);">
+        <a href="tools.html" class="btn btn-primary" style="flex:1;">Open Full Store</a>
+        <a href="cart.html" class="btn btn-outline">Cart</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tools-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

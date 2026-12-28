@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Smart Farming Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="login.html" class="nav-logo"><span>🌾</span><span>Smart Farming Assistant</span></a>
+        <div class="nav-controls">
+          <button type="button" class="icon-btn mode-btn" id="view-mode-toggle" aria-label="Switch viewport mode">📱 Phone Mode</button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="max-width:520px;padding-top:2.5rem;padding-bottom:3rem;">
+      <section class="card">
+        <div class="result-header">
+          <h1 style="font-size:1.5rem;color:var(--brand-deep);">Sign In</h1>
+        </div>
+        <p style="color:var(--text-secondary);margin-bottom:1.1rem;">
+          Select your role to continue. Farmers access the dashboard, crop/yield/weed modules, and Tool Store; Admins also manage farmers, tools, orders, and bookings.
+        </p>
+
+        <form id="login-form" novalidate>
+          <div class="form-group"><label for="role">Role</label><select id="role"><option value="farmer">Farmer</option><option value="admin">Admin</option></select></div>
+          <div class="form-group"><label for="email">Email</label><input type="email" id="email" required /></div>
+          <div class="form-group"><label for="password">Password</label><input type="password" id="password" required /></div>
+          <span class="error-msg" id="msg" aria-live="polite"></span>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">Sign In</button>
+        </form>
+        <p style="margin-top:1rem;">New farmer? <a href="register.html">Register here</a></p>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="container"><p>&copy; 2026 Smart Farming Assistant</p></div></footer>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tools-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("role").onchange = () => {
+      const admin = $("role").value === "admin";
+      $("email").type = admin ? "text" : "email";
+      document.querySelector('label[for="email"]').textContent = admin ? "Username" : "Email";
+      $("email").value = $("password").value = $("msg").textContent = "";
+    };
+    if (location.hash === "#registered") $("msg").textContent = "Registration successful. Please sign in.";
+    $("login-form").onsubmit = (e) => {
+      e.preventDefault();
+      const res = window.SFA_AUTH.login({ email: $("email").value.trim(), role: $("role").value });
+      if (!res.ok) { $("msg").textContent = res.message; return; }
+      window.location.replace(res.session.role === "admin" ? "admin-tools.html" : "index.html");
+    };
+  </script>
+</body>
+</html>
